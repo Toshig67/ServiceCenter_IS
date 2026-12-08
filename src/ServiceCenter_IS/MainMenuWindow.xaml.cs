@@ -27,11 +27,13 @@ public partial class MainMenuWindow : Window
         using var context = new ServiceCenterContext();
 
         ServicesGrid.ItemsSource = context.Services
+            .Include(s => s.Discount)
             .OrderBy(s => s.ServiceId)
             .Take(5)
             .ToList();
         ServicesCountTextBlock.Text = context.Services.Count().ToString();
         OrdersCountTextBlock.Text = context.Orders.Count().ToString();
+        PartsCountTextBlock.Text = context.Parts.Count().ToString();
 
         var clientRoleId = context.Roles
             .Where(r => r.RoleName == "Клиент")
@@ -52,7 +54,7 @@ public partial class MainMenuWindow : Window
                 Service = o.Service.Name,
                 Status = o.Status.StatusName,
                 Date = o.AppointmentDate.ToString("dd.MM.yyyy"),
-                Sum = o.TotalSum
+                Cost = o.Cost
             })
             .ToList();
 

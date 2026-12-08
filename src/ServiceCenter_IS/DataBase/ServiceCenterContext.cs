@@ -17,7 +17,15 @@ public partial class ServiceCenterContext : DbContext
 
     public virtual DbSet<Authorization> Authorizations { get; set; }
 
+    public virtual DbSet<Category> Categories { get; set; }
+
+    public virtual DbSet<Discount> Discounts { get; set; }
+
     public virtual DbSet<Order> Orders { get; set; }
+
+    public virtual DbSet<OrderPart> OrderParts { get; set; }
+
+    public virtual DbSet<Part> Parts { get; set; }
 
     public virtual DbSet<Role> Roles { get; set; }
 
@@ -52,6 +60,37 @@ public partial class ServiceCenterContext : DbContext
                 .HasColumnName("password");
         });
 
+        modelBuilder.Entity<Category>(entity =>
+        {
+            entity.HasKey(e => e.CategoryId).HasName("Categories_pkey");
+
+            entity.ToTable("Categories", "ServiceCenter");
+
+            entity.HasIndex(e => e.CategoryName, "Categories_category_name_key").IsUnique();
+
+            entity.Property(e => e.CategoryId).HasColumnName("category_id");
+            entity.Property(e => e.CategoryName)
+                .HasMaxLength(100)
+                .HasColumnName("category_name");
+            entity.Property(e => e.Description).HasColumnName("description");
+        });
+
+        modelBuilder.Entity<Discount>(entity =>
+        {
+            entity.HasKey(e => e.DiscountId).HasName("Discounts_pkey");
+
+            entity.ToTable("Discounts", "ServiceCenter");
+
+            entity.HasIndex(e => e.DiscountName, "Discounts_discount_name_key").IsUnique();
+
+            entity.Property(e => e.DiscountId).HasColumnName("discount_id");
+            entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.DiscountName)
+                .HasMaxLength(100)
+                .HasColumnName("discount_name");
+            entity.Property(e => e.DiscountPercent).HasColumnName("discount_percent");
+        });
+
         modelBuilder.Entity<Order>(entity =>
         {
             entity.HasKey(e => e.OrderId).HasName("Orders_pkey");
@@ -70,15 +109,15 @@ public partial class ServiceCenterContext : DbContext
             entity.Property(e => e.AppointmentDate).HasColumnName("appointment_date");
             entity.Property(e => e.AppointmentTime).HasColumnName("appointment_time");
             entity.Property(e => e.ClientId).HasColumnName("client_id");
+            entity.Property(e => e.Cost)
+                .HasPrecision(10, 2)
+                .HasColumnName("cost");
             entity.Property(e => e.ManagerId).HasColumnName("manager_id");
             entity.Property(e => e.Quantity)
                 .HasDefaultValue(1)
                 .HasColumnName("quantity");
             entity.Property(e => e.ServiceId).HasColumnName("service_id");
             entity.Property(e => e.StatusId).HasColumnName("status_id");
-            entity.Property(e => e.TotalSum)
-                .HasPrecision(10, 2)
-                .HasColumnName("total_sum");
 
             entity.HasOne(d => d.Client).WithMany(p => p.OrderClients)
                 .HasForeignKey(d => d.ClientId)
@@ -98,6 +137,65 @@ public partial class ServiceCenterContext : DbContext
                 .HasForeignKey(d => d.StatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("Orders_status_id_fkey");
+        });
+
+        modelBuilder.Entity<OrderPart>(entity =>
+        {
+            entity.HasKey(e => new { e.OrderId, e.PartId }).HasName("OrderParts_pkey");
+
+            entity.ToTable("OrderParts", "ServiceCenter");
+
+            entity.HasIndex(e => e.PartId, "idx_orderparts_part");
+
+            entity.Property(e => e.OrderId).HasColumnName("order_id");
+            entity.Property(e => e.PartId).HasColumnName("part_id");
+            entity.Property(e => e.Quantity)
+                .HasDefaultValue(1)
+                .HasColumnName("quantity");
+            entity.Property(e => e.UnitPrice)
+                .HasPrecision(10, 2)
+                .HasColumnName("unit_price");
+
+            entity.HasOne(d => d.Order).WithMany(p => p.OrderParts)
+                .HasForeignKey(d => d.OrderId)
+                .HasConstraintName("OrderParts_order_id_fkey");
+
+            entity.HasOne(d => d.Part).WithMany(p => p.OrderParts)
+                .HasForeignKey(d => d.PartId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("OrderParts_part_id_fkey");
+        });
+
+        modelBuilder.Entity<Part>(entity =>
+        {
+            entity.HasKey(e => e.PartId).HasName("Parts_pkey");
+
+            entity.ToTable("Parts", "ServiceCenter");
+
+            entity.HasIndex(e => e.CategoryId, "idx_parts_category");
+
+            entity.Property(e => e.PartId).HasColumnName("part_id");
+            entity.Property(e => e.CategoryId).HasColumnName("category_id");
+            entity.Property(e => e.Characteristics)
+                .HasMaxLength(300)
+                .HasColumnName("characteristics");
+            entity.Property(e => e.Manufacturer)
+                .HasMaxLength(100)
+                .HasColumnName("manufacturer");
+            entity.Property(e => e.PartName)
+                .HasMaxLength(150)
+                .HasColumnName("part_name");
+            entity.Property(e => e.Price)
+                .HasPrecision(10, 2)
+                .HasColumnName("price");
+            entity.Property(e => e.StockQuantity)
+                .HasDefaultValue(0)
+                .HasColumnName("stock_quantity");
+
+            entity.HasOne(d => d.Category).WithMany(p => p.Parts)
+                .HasForeignKey(d => d.CategoryId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("Parts_category_id_fkey");
         });
 
         modelBuilder.Entity<Role>(entity =>
@@ -120,11 +218,11 @@ public partial class ServiceCenterContext : DbContext
 
             entity.ToTable("Services", "ServiceCenter");
 
+            entity.HasIndex(e => e.DiscountId, "idx_services_discount");
+
             entity.Property(e => e.ServiceId).HasColumnName("service_id");
             entity.Property(e => e.Description).HasColumnName("description");
-            entity.Property(e => e.Discount)
-                .HasDefaultValue(0)
-                .HasColumnName("discount");
+            entity.Property(e => e.DiscountId).HasColumnName("discount_id");
             entity.Property(e => e.DurationMinutes).HasColumnName("duration_minutes");
             entity.Property(e => e.Name)
                 .HasMaxLength(150)
@@ -132,6 +230,10 @@ public partial class ServiceCenterContext : DbContext
             entity.Property(e => e.Price)
                 .HasPrecision(10, 2)
                 .HasColumnName("price");
+
+            entity.HasOne(d => d.Discount).WithMany(p => p.Services)
+                .HasForeignKey(d => d.DiscountId)
+                .HasConstraintName("Services_discount_id_fkey");
         });
 
         modelBuilder.Entity<Status>(entity =>

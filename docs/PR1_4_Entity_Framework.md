@@ -26,9 +26,34 @@ Scaffold-DbContext "Host=localhost;Port=5432;Database=ServiceCenter;Username=pos
 
 В папке `src/ServiceCenter_IS/DataBase` созданы:
 
-- `ServiceCenterContext.cs` — контекст EF Core с `DbSet` для семи таблиц;
-- `Role.cs`, `Authorization.cs`, `User.cs`, `Service.cs`, `Status.cs`,
-  `Order.cs`, `SupportMessage.cs` — классы-сущности;
+- `ServiceCenterContext.cs` — контекст EF Core с `DbSet` для одиннадцати таблиц;
+- `Role.cs`, `Authorization.cs`, `User.cs`, `Discount.cs`, `Service.cs`,
+  `Category.cs`, `Part.cs`, `Status.cs`, `Order.cs`, `OrderPart.cs`,
+  `SupportMessage.cs` — классы-сущности;
 - конфигурация связей, ключей, индексов и ограничений перенесена из базы.
+
+## Запросы к базе данных
+
+Главное окно загружает данные через LINQ:
+
+```csharp
+var services = context.Services
+    .Include(s => s.Discount)
+    .OrderBy(s => s.ServiceId)
+    .Take(5)
+    .ToList();
+
+var orders = context.Orders
+    .Include(o => o.Client)
+    .Include(o => o.Service)
+    .Include(o => o.Status)
+    .OrderByDescending(o => o.OrderId)
+    .Take(5)
+    .ToList();
+```
+
+EF Core преобразует эти выражения в SQL-запросы с `LEFT JOIN` к таблице
+`Discounts` и `JOIN` к таблицам `Users`, `Services`, `Statuses`; результат
+отображается в таблицах главного окна.
 
 Подключение выполняется строкой соединения в `OnConfiguring` контекста.

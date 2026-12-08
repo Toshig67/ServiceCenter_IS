@@ -21,11 +21,13 @@ public partial class Order
 
     public int Quantity { get; set; }
 
-    public decimal TotalSum { get; set; }
+    public decimal Cost { get; set; }
 
     public virtual User Client { get; set; } = null!;
 
     public virtual User? Manager { get; set; }
+
+    public virtual ICollection<OrderPart> OrderParts { get; set; } = new List<OrderPart>();
 
     public virtual Service Service { get; set; } = null!;
 

@@ -20,7 +20,7 @@ WPF-приложение для автоматизации работы серв
 ```
 ServiceCenter_IS/
 ├── database/ServiceCenter.sql   — скрипт создания БД и тестовых данных
-├── docs/                        — спецификация и ER-диаграмма (1.pgerd)
+├── docs/                        — спецификация, ER-диаграмма (PNG) и StyleGuide.md
 ├── src/ServiceCenter_IS/        — исходный код WPF-приложения
 │   ├── DataBase/                — модели EF Core (Scaffold-DbContext)
 │   ├── Resources/               — иконки, изображения, стили, цвета
@@ -52,8 +52,9 @@ ServiceCenter_IS/
 | Логин | Пароль | Роль |
 |---|---|---|
 | `admin_sc` | `Admin2026!` | Администратор |
-| `manager_sc` | `Manager2026!` | Менеджер |
-| `client_orlova` | `Client2026!` | Клиент |
+| `mgr_smirnov` | `MgrPass123` | Менеджер |
+| `client_petrov` | `Client456` | Клиент |
+| `client_orlova` | `Client789` | Клиент |
 
 ## Ветки
 
