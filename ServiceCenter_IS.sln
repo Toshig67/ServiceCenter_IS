@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{D61AFE0A-E3B6-4F84-BCDD-DAE304BFF822}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiceCenter_IS", "src\ServiceCenter_IS\ServiceCenter_IS.csproj", "{AFE5B399-344A-453B-8D1A-3CD012AC5C3E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AFE5B399-344A-453B-8D1A-3CD012AC5C3E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFE5B399-344A-453B-8D1A-3CD012AC5C3E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFE5B399-344A-453B-8D1A-3CD012AC5C3E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFE5B399-344A-453B-8D1A-3CD012AC5C3E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{AFE5B399-344A-453B-8D1A-3CD012AC5C3E} = {D61AFE0A-E3B6-4F84-BCDD-DAE304BFF822}
+	EndGlobalSection
+EndGlobal

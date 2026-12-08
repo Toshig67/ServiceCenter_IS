@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Сборка .NET
+bin/
+obj/
+packages/
+*.dll
+*.pdb
+*.cache
+
+# Логи и временные файлы
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
