@@ -13,7 +13,8 @@ WPF-приложение для автоматизации работы серв
 - .NET 8 / WPF
 - Entity Framework Core 8 (Database First)
 - PostgreSQL 17, провайдер Npgsql.EntityFrameworkCore.PostgreSQL 8.0.11
-- pgAdmin 4 (администрирование БД, ERD)
+- pgAdmin 4 (администрирование БД)
+- MS Visio (ER-диаграмма)
 
 ## Структура репозитория
 

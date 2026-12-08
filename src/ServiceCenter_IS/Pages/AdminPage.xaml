@@ -1,0 +1,75 @@
+<Page x:Class="ServiceCenter_IS.Pages.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource BackgroundBrush}"
+      Foreground="{StaticResource TextPrimaryBrush}"
+      FontFamily="Segoe UI"
+      FontSize="14">
+
+    <Grid Margin="24,18,24,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Text="Пользователи системы" Style="{StaticResource TitleTextStyle}" FontSize="24" />
+            <TextBlock Text="Список учётных записей и управление доступом"
+                       Style="{StaticResource SubtitleTextStyle}" Margin="0,2,0,0" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="12">
+            <ListBox x:Name="UsersList"
+                     BorderThickness="0"
+                     Background="{StaticResource SurfaceBrush}"
+                     HorizontalContentAlignment="Stretch"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     SelectionChanged="UsersList_SelectionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{StaticResource SurfaceBrush}"
+                                BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12,8"
+                                Margin="0,0,0,6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding FullName}" FontSize="14" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding RoleName}" FontSize="12"
+                                               Foreground="{StaticResource TextSecondaryBrush}" />
+                                    <TextBlock Text="{Binding Login}" FontSize="12"
+                                               Foreground="{StaticResource PrimaryBrush}" />
+                                </StackPanel>
+                                <Border Grid.Column="1" CornerRadius="10" Padding="10,4"
+                                        VerticalAlignment="Center"
+                                        Background="{Binding StatusBackground}">
+                                    <TextBlock Text="{Binding Status}" FontSize="12"
+                                               Foreground="{Binding StatusForeground}" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <WrapPanel Grid.Row="2" Margin="0,14,0,0">
+            <Button Content="Добавить" Style="{StaticResource PrimaryButtonStyle}"
+                    Width="140" Margin="0,0,10,0" Click="AddButton_Click" />
+            <Button Content="Редактировать" Style="{StaticResource SecondaryButtonStyle}"
+                    Width="150" Margin="0,0,10,0" Click="EditButton_Click" />
+            <Button Content="Удалить" Style="{StaticResource SecondaryButtonStyle}"
+                    Width="120" Margin="0,0,10,0" Click="DeleteButton_Click" />
+            <Button Content="Блокировать" Style="{StaticResource SecondaryButtonStyle}"
+                    Width="140" Margin="0,0,10,0" Click="BlockButton_Click" />
+            <Button Content="Разблокировать" Style="{StaticResource SecondaryButtonStyle}"
+                    Width="150" Click="UnblockButton_Click" />
+        </WrapPanel>
+    </Grid>
+</Page>
